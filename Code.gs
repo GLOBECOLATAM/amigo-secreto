@@ -1,8 +1,8 @@
 /**
  * Amigo Secreto — backend en Google Sheets
  *
- * 1. Crea una hoja nueva en https://sheets.new
- * 2. Menú Extensiones → Apps Script. Borra lo que haya y pega TODO este archivo.
+ * 1. Crea una hoja nueva en https://sheets.new y pon su ID en SHEET_ID.
+ * 2. Crea un proyecto en https://script.new, borra lo que haya y pega TODO este archivo.
  * 3. Guarda (icono de disquete).
  * 4. Botón azul "Implementar" → "Nueva implementación" → engranaje → "Aplicación web".
  *      Ejecutar como: Yo
@@ -11,12 +11,13 @@
  * 5. Copia la "URL de la aplicación web" (termina en /exec) y pégala en index.html (SCRIPT_URL).
  */
 
+const SHEET_ID = '1vPdfvceMr4G5j28COwMUdWagRq8cAKUS51cT1nA8aQs';
 const SHEET_NAME = 'wishlist';
 const HEADERS = ['id', 'nombre', 'opciones', 'img1', 'img2', 'img3', 'actualizado'];
 const MAX_CELL = 49000; // límite de Google Sheets: 50.000 caracteres por celda
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
